@@ -1,0 +1,32 @@
+# Python environments
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+grafana.ini
+*secret*.yaml
+*secret*.yml
+
+# Generated reports and backups
+reports/*
+!reports/.gitkeep
+reports-backup/
+
+# Application logs
+logs/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
