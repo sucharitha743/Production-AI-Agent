@@ -84,87 +84,67 @@ It helps production support and DevOps teams understand application failures, pr
 
 
 
-```text
 
-Application Logs
 
-&#x20;      |
+\## Architecture
 
-&#x20;      v
 
-Python Log Analyzer
 
-&#x20;      |
+```mermaid
 
-&#x20;      v
+flowchart TD
 
-Incident Detection
+&#x20;   A\[Application Logs] --> B\[Python Log Analyzer]
 
-&#x20;      |
+&#x20;   B --> C\[Incident Detection]
 
-&#x20;      +----> Root Cause Detection
 
-&#x20;      |
 
-&#x20;      +----> Incident Correlation
+&#x20;   C --> D\[Root Cause Detection]
 
-&#x20;      |
+&#x20;   C --> E\[Incident Correlation]
 
-&#x20;      +----> Severity and Priority
+&#x20;   C --> F\[Severity and Priority]
 
-&#x20;      |
 
-&#x20;      v
 
-Ollama AI Analysis
+&#x20;   D --> G\[Ollama AI Analysis]
 
-&#x20;      |
+&#x20;   E --> G
 
-&#x20;      v
+&#x20;   F --> G
 
-Incident Report (JSON / TXT)
 
-&#x20;      |
 
-&#x20;      +----> Email Alerts
+&#x20;   G --> H\[Incident Report JSON / TXT]
 
-&#x20;      |
 
-&#x20;      v
 
-FastAPI REST API
+&#x20;   H --> I\[FastAPI REST API]
 
-&#x20;      |
+&#x20;   H --> J\[Email Alerts]
 
-&#x20;      v
+&#x20;   H --> K\[Persistent Report Storage]
 
-Docker Container
 
-&#x20;      |
 
-&#x20;      v
+&#x20;   I --> L\[Docker Container]
 
-Kubernetes Deployment
+&#x20;   L --> M\[Kubernetes Deployment]
 
-&#x20;      |
 
-&#x20;      +----> Persistent Volume
 
-&#x20;      |
+&#x20;   M --> N\[ConfigMap and Kubernetes Secret]
 
-&#x20;      +----> ConfigMap and Secret
+&#x20;   M --> O\[Persistent Volume]
 
-&#x20;      |
+&#x20;   M --> P\[Prometheus Metrics]
 
-&#x20;      v
 
-Prometheus Metrics
 
-&#x20;      |
+&#x20;   P --> Q\[Grafana Dashboard and Alerts]
 
-&#x20;      v
-
-Grafana Dashboard and Alerts
+```
 
 ```
 
